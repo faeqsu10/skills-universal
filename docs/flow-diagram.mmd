@@ -1,0 +1,13 @@
+flowchart TD
+    U1[User in Claude Code] --> CC[Claude Code]
+    U2[User in Codex] --> CX[Codex CLI]
+
+    CC -->|reads| L1["~/.claude/skills/pretty-mermaid"]
+    CX -->|reads| L2["~/.codex/skills/pretty-mermaid"]
+
+    L1 -.symlink.-> M(("~/.agents/skills/pretty-mermaid<br/>MASTER"))
+    L2 -.symlink.-> M
+
+    M --> R[scripts/render.mjs]
+    R --> SVG[diagram.svg]
+    R --> TXT[diagram.txt]
